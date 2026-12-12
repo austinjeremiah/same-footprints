@@ -1,0 +1,11 @@
+secrets/
+.env
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+results/cache/*.sqlite-journal
+results/cache/*.sqlite-wal
+results/cache/*.sqlite-shm
+dashboard/node_modules/
+dashboard/.next/
