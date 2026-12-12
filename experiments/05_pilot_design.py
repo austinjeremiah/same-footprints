@@ -8,7 +8,7 @@ from footprints.config import SUMMARY
 from footprints.design import build
 
 models = (sys.argv[1].split(",") if len(sys.argv) > 1
-          else ["qwen3:4b", "llama3.2:3b", "granite3.3:2b"])
+          else ["qwen2.5:3b", "llama3.2:3b", "granite3.3:2b"])
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 18
 
 eps = build(models, levels=["L1", "L3"], operators_per_cell=1,
