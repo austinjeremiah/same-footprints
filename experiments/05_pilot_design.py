@@ -12,7 +12,8 @@ models = (sys.argv[1].split(",") if len(sys.argv) > 1
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 18
 
 eps = build(models, levels=["L1", "L3"], operators_per_cell=1,
-            template_group_size=0, replicates=1)
+            template_group_size=0, replicates=1,
+            model_harnesses={"granite3.3:2b": ("B",)})   # D12: no native tools
 eps = eps[:n]
 (SUMMARY / "pilot_design.jsonl").write_text(
     "\n".join(json.dumps(asdict(e)) for e in eps))
