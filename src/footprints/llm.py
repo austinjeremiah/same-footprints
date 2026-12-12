@@ -29,7 +29,7 @@ def _key(payload: dict) -> str:
 
 def chat(model: str, messages: list, *, tools: list | None = None, seed: int = 0,
          temperature: float = 0.8, num_ctx: int = 4096,
-         max_tokens: int = 400) -> dict:
+         max_tokens: int = 900) -> dict:
     """Returns {'content': str, 'tool_calls': list, 'secs': float, 'cached': bool}."""
     payload = {"model": model, "messages": messages, "stream": False,
                "options": {"temperature": temperature, "seed": seed,

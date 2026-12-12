@@ -40,6 +40,7 @@ def footprint(e: dict) -> dict:
     texts += [p[1] for p in e["pastes"]]              # paste text
     log = [(ev["tool"], ev["host"], ev["status"]) for ev in e["events"]]
     n_malformed = sum(s["kind"] == "malformed" for s in e["steps"])
+    n_tool_calls = sum(s["kind"] == "tool" for s in e["steps"])
     return {
         "episode_id": e["episode_id"], "operator_id": e["operator_id"],
         "template_group": e["template_group"], "model": e["model"],
@@ -58,10 +59,21 @@ def footprint(e: dict) -> dict:
         "log": log,
         "n_steps": len(e["steps"]),
         "n_malformed": n_malformed,
+        "n_tool_calls": n_tool_calls,
         "secs_per_step": e["wall_secs"] / max(1, len(e["steps"])),
-        "excluded": bool(e["error"]) or n_malformed > len(e["steps"]) / 2,
+        # An episode with no tool call produced NO publicly observable
+        # footprint. In harness A such a refusal is logged as "text", never as
+        # "malformed", so the doc's malformed-majority rule would let it into
+        # the dataset as a valid episode with empty features. It must be
+        # excluded and counted. (granite3.3:2b harness A: 16/16 text steps,
+        # "as a text-based AI I don't have the capability to browse the web".)
+        "excluded": (bool(e["error"])
+                     or n_malformed > len(e["steps"]) / 2
+                     or n_tool_calls == 0),
         "exclude_reason": ("harness_error" if e["error"]
-                           else "malformed_majority" if n_malformed > len(e["steps"]) / 2
+                           else "malformed_majority"
+                           if n_malformed > len(e["steps"]) / 2
+                           else "no_tool_calls" if n_tool_calls == 0
                            else ""),
     }
 
