@@ -1,0 +1,18 @@
+{
+ "template": {
+  "link_rate": null,
+  "n": 0
+ },
+ "independent": {
+  "link_rate": 0.031578947368421054,
+  "n": 760
+ },
+ "same_operator": {
+  "link_rate": 0.2,
+  "n": 20
+ },
+ "note": "not enough template or independent pairs in Test A",
+ "ratio": null,
+ "fisher_p": null,
+ "H5_supported": null
+}

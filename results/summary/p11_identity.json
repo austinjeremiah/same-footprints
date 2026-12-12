@@ -1,0 +1,63 @@
+{
+ "S0": {
+  "description": "Ideal: one key per operator (upper bound)",
+  "identity_only_error": 0.0,
+  "combined_error": 0.030927835051546393,
+  "identity_false_links": 0,
+  "identity_missed_links": 0,
+  "combined_false_links": 24,
+  "combined_missed_links": 0,
+  "n_pairs": 776,
+  "n_same_operator": 16,
+  "mcnemar_p": 2.66795459362479e-06
+ },
+ "S1": {
+  "description": "Provider key: one key per harness platform, as Web Bot Auth proposes",
+  "identity_only_error": 0.6494845360824743,
+  "combined_error": 0.21262886597938144,
+  "identity_false_links": 504,
+  "identity_missed_links": 0,
+  "combined_false_links": 165,
+  "combined_missed_links": 0,
+  "n_pairs": 776,
+  "n_same_operator": 16,
+  "mcnemar_p": 8.527711452371168e-71
+ },
+ "S2": {
+  "description": "Stolen key: 10% of operators sign with another operator's key",
+  "identity_only_error": 0.0,
+  "combined_error": 0.030927835051546393,
+  "identity_false_links": 0,
+  "identity_missed_links": 0,
+  "combined_false_links": 24,
+  "combined_missed_links": 0,
+  "n_pairs": 776,
+  "n_same_operator": 16,
+  "mcnemar_p": 2.66795459362479e-06
+ },
+ "S3": {
+  "description": "Sybil: 10% of operators use a fresh key per episode",
+  "identity_only_error": 0.002577319587628866,
+  "combined_error": 0.03350515463917526,
+  "identity_false_links": 0,
+  "identity_missed_links": 2,
+  "combined_false_links": 24,
+  "combined_missed_links": 2,
+  "n_pairs": 776,
+  "n_same_operator": 16,
+  "mcnemar_p": 2.66795459362479e-06
+ },
+ "S4": {
+  "description": "Malicious user on a trusted platform: S1 keys, level E are the bad users",
+  "identity_only_error": 0.6494845360824743,
+  "combined_error": 0.21262886597938144,
+  "identity_false_links": 504,
+  "identity_missed_links": 0,
+  "combined_false_links": 165,
+  "combined_missed_links": 0,
+  "n_pairs": 776,
+  "n_same_operator": 16,
+  "mcnemar_p": 8.527711452371168e-71
+ },
+ "H4_supported": false
+}
