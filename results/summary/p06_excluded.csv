@@ -1,2 +1,0 @@
-episode_id,model,harness,level,reason,n_steps,n_malformed
-ep_8c3943af,qwen2.5:3b,B,L0,malformed_majority,6,6
