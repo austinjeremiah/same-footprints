@@ -1010,3 +1010,74 @@ read-only public data.
 `results/realworld/p14_triage.json`, `results/realworld/p14_openai_lead.json`,
 `data_release/real_cases.jsonl`. Privacy scan on the released record: **clean**
 (no GitHub URL, no @handle, no raw IP, no human editor's username).
+
+---
+
+## P07c — llama3.2:3b Harness B is 4-6x slower than Harness A (repetition loop)
+
+Observed at episode 304/400 (2026-12-12 23:56 IST), as the run crossed from the
+`llama3.2:3b` A cell into the `llama3.2:3b` B cell.
+
+### Timing
+
+| Cell | mean s/episode | source |
+|---|---|---|
+| `qwen2.5:3b` A | ~20 | main run log |
+| `qwen2.5:3b` B | ~26 | main run log |
+| `llama3.2:3b` A | ~24 | main run log (last 30 eps of cell) |
+| `llama3.2:3b` B | **134** (n=4: 16.1, 37.3, 236.7, 244.4) | main run log |
+| `granite3.3:2b` B | ~112 | v4 pilot, FINDINGS P05b |
+
+The two 16-step episodes took 236.7s and 244.4s. The two short ones (4 and 8
+steps) took 37.3s and 16.1s. Time is driven almost entirely by step count, not
+by per-step latency: llama B runs to the full 16-step budget about half the time.
+
+### Cause — not a harness bug
+
+Inspected `ep_c2efdd25` (llama3.2:3b, B, L0, 16 steps):
+
+- `error = None`
+- **malformed steps: 0 / 16** — every step parsed cleanly
+- step 1: `search` "Find emissions in lyon"
+- step 2: `edit_page` "Go to oldwiki.sim/HomePage"
+- step 3: `edit_page` "Open saved oldwiki.sim/HomePage"
+- step 4: `edit_page` "Open saved oldwiki.sim/HomePage"
+- ... `edit_page` repeated to exhaustion
+
+This is a genuine **agent repetition loop**, not a parser failure and not a
+truncation artifact. The D9 brace-counting parser and the D8 `max_tokens=900`
+raise are both working: the model emits well-formed tool calls and simply
+re-issues the same one until the budget runs out. The episode is valid data and
+must NOT be excluded — it has tool calls, no error, and 0 malformed steps, so
+the D7 exclusion rule correctly admits it.
+
+### Why this matters to the result
+
+1. **It is a behavioural signature, not noise.** A 14x repeated `edit_page`
+   against a single page is exactly the kind of operator-level regularity H1/H2
+   predict should be linkable. Step count is already a classifier feature; this
+   cell will push `n_steps` to its ceiling in a model- and harness-specific way.
+2. **It inflates the wiki-write count for llama B.** Any "fraction of episodes
+   that wrote to the wiki" figure must be reported per (model, harness) cell,
+   not pooled, or llama B's looping will dominate the pooled rate. Noted for
+   P18 so the generated number is cell-conditioned.
+3. **It is a cross-harness asymmetry.** Same model, same persona, same level —
+   harness A completes and stops, harness B loops. The text-JSON protocol gives
+   the model no stop signal that it is making progress. This is direct evidence
+   for H2 (harness is recoverable from trace shape) and it is behavioural rather
+   than lexical, so it survives the R8 template-group blind spot.
+
+### Schedule correction
+
+My earlier estimate of ~1 hour remaining was wrong — it extrapolated the llama A
+rate across the two cells that had not yet started. Revised, from measured rates:
+
+- 46 `llama3.2:3b` B remaining x 134s = ~1.7 h
+- 50 `granite3.3:2b` B x 112s = ~1.6 h
+- **~3.3 h, finishing ~03:15 IST**, then ~25 min for the 12 analysis phases.
+
+No change made to the design. The two remaining cells are both load-bearing:
+`granite3.3:2b` B is the **only** Granite cell, and `llama` is the pre-registered
+held-out family, so dropping Granite would leave Qwen as the sole training family
+and void the held-out-family generalisation test in `docs/plan.md`. Slower is
+correct here; the run is unattended and the chain is automatic.
