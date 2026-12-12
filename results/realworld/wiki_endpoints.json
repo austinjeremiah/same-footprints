@@ -1,0 +1,22 @@
+[
+ {
+  "site": "publictestwiki.com",
+  "api": "https://publictestwiki.com/w/api.php"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "api": "https://test.wikipedia.org/w/api.php"
+ },
+ {
+  "site": "test2.wikipedia.org",
+  "api": "https://test2.wikipedia.org/w/api.php"
+ },
+ {
+  "site": "mediawiki.org",
+  "api": "https://www.mediawiki.org/w/api.php"
+ },
+ {
+  "site": "meta.wikimedia.org",
+  "api": "https://meta.wikimedia.org/w/api.php"
+ }
+]
