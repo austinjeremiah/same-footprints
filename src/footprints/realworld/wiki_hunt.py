@@ -64,8 +64,26 @@ def scan(site, api, days=60):
                  "zzz_page": title.upper().startswith("ZZZ")}
         if any(flags.values()):
             shape = re.sub(r"[a-z]+", "a", re.sub(r"[A-Z]+", "A", title))[:40]
-            rows.append({"site": site, "user": pseudo(user, "wikiuser"),
-                         "t": c.get("timestamp"), "title_shape": shape, **flags})
+            rows.append({
+                "site": site,
+                "user": pseudo(user, "wikiuser"),
+                # The username SHAPE and TOKENS are footprints in their own
+                # right and carry no personal identifier, so they are kept
+                # even though the username itself is pseudonymised.
+                "user_shape": re.sub(r"[0-9]+", "9",
+                                     re.sub(r"[a-z]+", "a",
+                                            re.sub(r"[A-Z]+", "A", user)))[:40],
+                "user_matched": AGENTY.search(user).group(0).lower()
+                                if AGENTY.search(user) else None,
+                "t": c.get("timestamp"),
+                "title": title[:120],
+                "title_shape": shape,
+                # Edit summaries are public content written by the editor, not
+                # a personal identifier. Without them no triage into
+                # not_agent / agent_benign / agent_case is possible at all,
+                # which is the gap that made the first pass unusable (D15).
+                "comment": comment[:400],
+                **flags})
     with open(REALWORLD / "wiki_hits.jsonl", "a") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

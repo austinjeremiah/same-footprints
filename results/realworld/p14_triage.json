@@ -1,0 +1,106 @@
+[
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_498c507dd465",
+  "n_changes": 1,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "Aa9"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_93d0537a1c4f",
+  "n_changes": 23,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "A9-a"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_dcf7b694a761",
+  "n_changes": 1,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "A9"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_d5420ac6608c",
+  "n_changes": 1,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "Aa Aa"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_98d8c14b3957",
+  "n_changes": 13,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "Aa9a"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_6a6662b29386",
+  "n_changes": 1,
+  "label": "lead",
+  "rationale": "mentions an LLM/agent vendor explicitly",
+  "user_shape": "Aa"
+ },
+ {
+  "site": "publictestwiki.com",
+  "account": "wikiuser_516a259d34b6",
+  "n_changes": 3,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "AaAa"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_d5dc8d69d486",
+  "n_changes": 2,
+  "label": "not_agent",
+  "rationale": "no self-identification, human-like activity",
+  "user_shape": "Aa"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_27de8c6aab2d",
+  "n_changes": 1,
+  "label": "lead",
+  "rationale": "mentions an LLM/agent vendor explicitly",
+  "user_shape": "AaAaAa"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_4ddda6ebcb3e",
+  "n_changes": 12,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "AaA\u0129.Aa A"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_af6a789567fa",
+  "n_changes": 3,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "A9"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_bedde951e7a4",
+  "n_changes": 12,
+  "label": "not_agent",
+  "rationale": "conventional MediaWiki maintenance automation",
+  "user_shape": "Aa-a"
+ },
+ {
+  "site": "test.wikipedia.org",
+  "account": "wikiuser_aca9b42a77bc",
+  "n_changes": 1,
+  "label": "not_agent",
+  "rationale": "no self-identification, human-like activity",
+  "user_shape": "Aa Aa"
+ }
+]

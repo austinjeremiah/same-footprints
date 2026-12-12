@@ -1,0 +1,15 @@
+{
+ "lead": "human addressed suspected OpenAI agents on a public test wiki",
+ "site": "publictestwiki.com",
+ "target_pseudonym": "ip_04aae3611cb3",
+ "target_is_ip": true,
+ "n_public_contributions": 1,
+ "contributions": [
+  {
+   "t": "2026-05-11T04:10:47Z",
+   "title": "Sandbox",
+   "comment": "",
+   "sizediff": 86
+  }
+ ]
+}
