@@ -19,6 +19,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "rapidfuzz>=3.14.7",
     "rich>=15.0.0",
     "scikit-learn>=1.9.1",
