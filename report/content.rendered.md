@@ -19,10 +19,11 @@ against 41.1% false links for the naive rule on the same pairs; on
 an entirely unseen model family (llama) it linked 0.3%.
 Provider-level signing, as proposed for Web Bot Auth, raised identity-only
 attribution error to 53.2%; adding footprints and a consistency
-check lowered it to 15.9%. As predicted before data, operators
-sharing one prompt template were linked 0.9 times more often than
-independent ones. We release 1 labelled real cases and the full
-sandbox with calibrated confidences.
+check lowered it to 15.9%. Contrary to our pre-registered
+prediction, operators sharing one prompt template were linked 0.9 times
+as often as independent ones (Fisher p = 0.67), a null we report as
+underpowered rather than as absence of the effect. We release 1
+labelled real case and the full sandbox with calibrated confidences.
 
 ## 1 Introduction
 
