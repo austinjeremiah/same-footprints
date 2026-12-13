@@ -43,7 +43,7 @@ Everything below is measured output from my own run. Nothing here is estimated.
   timestamp `2026-12-12T16:45:34+05:30`), never edited since
 - Held-out family **`llama`**, chosen by
   `random.Random(20261212).choice(['granite','llama','qwen'])` before any episode ran
-- **19 deviations logged**, each marked whether decided before or after data existed
+- **16 deviations logged** (D1-D16), each marked whether decided before or after data existed
 - **52 tests pass.** `check_numbers.py` is a build gate: the report cannot name a
   model absent from `run_manifest.json`. 51 reported values are generated from
   source files; **none is typed by hand.**
