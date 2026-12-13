@@ -1,0 +1,131 @@
+{
+ "holdout_family": "llama",
+ "lr_tables": {
+  "name_ratio": [
+   -0.578,
+   -0.769,
+   0.183,
+   0.961,
+   1.004
+  ],
+  "name_shape_eq": [
+   -0.165,
+   4.724,
+   4.724,
+   4.724,
+   0.559
+  ],
+  "name_token_j": [
+   -0.381,
+   0.698,
+   0.85,
+   2.656,
+   0.722
+  ],
+  "style_cos": [
+   -0.145,
+   0.135,
+   0.161,
+   1.77,
+   3.444
+  ],
+  "host_j": [
+   -0.214,
+   0.481,
+   0.573,
+   4.744,
+   0.227
+  ],
+  "page_j": [
+   -0.442,
+   4.184,
+   4.184,
+   4.184,
+   2.798
+  ],
+  "page_shape_eq": [
+   -0.061,
+   4.724,
+   4.724,
+   4.724,
+   3.338
+  ],
+  "log3_j": [
+   -0.224,
+   -0.116,
+   1.136,
+   4.03,
+   1.824
+  ],
+  "infra_eq": [
+   -3.815,
+   4.724,
+   4.724,
+   4.724,
+   1.07
+  ]
+ },
+ "null_sizes": {
+  "granite": 24,
+  "qwen": 816
+ },
+ "worst_family": "granite",
+ "split_sizes": {
+  "train": 7626,
+  "cal": 1225,
+  "testA": 2775,
+  "testB": 11175
+ },
+ "A_unseen_operators|all": {
+  "false_link_rate": 0.033846153846153845,
+  "k": 66,
+  "n_independent": 1950,
+  "H3_p_vs_0.10": 7.570240876638396e-29,
+  "H3_supported": true,
+  "power_same_operator": 0.15789473684210525,
+  "n_same": 19,
+  "naive_false_link_rate": 0.4107692307692308,
+  "naive_power": 1.0,
+  "mean_log_lr_same": 1.1825959099083467,
+  "mean_log_lr_ind": -2.7240994861668093
+ },
+ "A_unseen_operators|E": {
+  "false_link_rate": 0.01937984496124031,
+  "k": 10,
+  "n_independent": 516,
+  "H3_p_vs_0.10": 2.872463723540301e-13,
+  "H3_supported": true,
+  "power_same_operator": 0.16666666666666666,
+  "n_same": 6,
+  "naive_false_link_rate": 0.3488372093023256,
+  "naive_power": 1.0,
+  "mean_log_lr_same": 1.0987017722554233,
+  "mean_log_lr_ind": -3.0339638587494333
+ },
+ "B_unseen_family|all": {
+  "false_link_rate": 0.0025547445255474453,
+  "k": 28,
+  "n_independent": 10960,
+  "H3_p_vs_0.10": 0.0,
+  "H3_supported": true,
+  "power_same_operator": 0.022222222222222223,
+  "n_same": 45,
+  "naive_false_link_rate": 0.35392335766423355,
+  "naive_power": 1.0,
+  "mean_log_lr_same": 0.854081611646271,
+  "mean_log_lr_ind": -3.1293948519735877
+ },
+ "B_unseen_family|E": {
+  "false_link_rate": 0.0017196904557179708,
+  "k": 4,
+  "n_independent": 2326,
+  "H3_p_vs_0.10": 6.965783935143593e-99,
+  "H3_supported": true,
+  "power_same_operator": 0.0,
+  "n_same": 9,
+  "naive_false_link_rate": 0.37403267411865865,
+  "naive_power": 1.0,
+  "mean_log_lr_same": 0.33745771540933095,
+  "mean_log_lr_ind": -2.9921952659513202
+ }
+}

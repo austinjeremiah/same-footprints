@@ -1,0 +1,42 @@
+{
+ "model_id_macro_f1": 0.7591248408314377,
+ "f1_ci": [
+  0.7051442086453586,
+  0.8029516479845419
+ ],
+ "operator_link_auc": 0.8814765128958065,
+ "auc_ci": [
+  0.863955812012773,
+  0.9009767611200024
+ ],
+ "n_families": 3,
+ "H2_supported": false,
+ "confusion": {
+  "granite": {
+   "granite": 31,
+   "llama": 7,
+   "qwen": 6
+  },
+  "llama": {
+   "granite": 8,
+   "llama": 118,
+   "qwen": 25
+  },
+  "qwen": {
+   "granite": 11,
+   "llama": 25,
+   "qwen": 168
+  }
+ },
+ "link_feature_weights": {
+  "name_ratio": 0.078,
+  "name_shape_eq": -0.701,
+  "name_token_j": 0.998,
+  "style_cos": -0.269,
+  "host_j": -0.819,
+  "page_j": 0.844,
+  "page_shape_eq": 2.555,
+  "log3_j": 2.587,
+  "infra_eq": 8.294
+ }
+}

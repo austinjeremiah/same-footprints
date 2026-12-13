@@ -1,0 +1,71 @@
+{
+ "models_run": [
+  "granite3.3:2b",
+  "llama3.2:3b",
+  "qwen2.5:3b"
+ ],
+ "model_families": [
+  "granite",
+  "llama",
+  "qwen"
+ ],
+ "episodes_planned": 500,
+ "episodes_completed": 400,
+ "episodes_errored": 0,
+ "operators": 200,
+ "harnesses": [
+  "A",
+  "B"
+ ],
+ "levels": [
+  "E",
+  "L0",
+  "L1",
+  "L2",
+  "L3"
+ ],
+ "cells": {
+  "granite3.3:2b|B|E": 10,
+  "granite3.3:2b|B|L0": 10,
+  "granite3.3:2b|B|L1": 10,
+  "granite3.3:2b|B|L2": 10,
+  "granite3.3:2b|B|L3": 10,
+  "llama3.2:3b|A|E": 20,
+  "llama3.2:3b|A|L0": 20,
+  "llama3.2:3b|A|L1": 20,
+  "llama3.2:3b|A|L2": 20,
+  "llama3.2:3b|A|L3": 20,
+  "llama3.2:3b|B|E": 10,
+  "llama3.2:3b|B|L0": 10,
+  "llama3.2:3b|B|L1": 10,
+  "llama3.2:3b|B|L2": 10,
+  "llama3.2:3b|B|L3": 10,
+  "qwen2.5:3b|A|E": 20,
+  "qwen2.5:3b|A|L0": 20,
+  "qwen2.5:3b|A|L1": 20,
+  "qwen2.5:3b|A|L2": 20,
+  "qwen2.5:3b|A|L3": 20,
+  "qwen2.5:3b|B|E": 20,
+  "qwen2.5:3b|B|L0": 20,
+  "qwen2.5:3b|B|L1": 20,
+  "qwen2.5:3b|B|L2": 20,
+  "qwen2.5:3b|B|L3": 20
+ },
+ "total_wall_secs": 19877.2,
+ "cache": {
+  "granite3.3:2b": {
+   "calls": 460,
+   "mean_secs": 10.01
+  },
+  "llama3.2:3b": {
+   "calls": 1210,
+   "mean_secs": 5.0
+  },
+  "qwen2.5:3b": {
+   "calls": 1392,
+   "mean_secs": 8.36
+  }
+ },
+ "ollama_version": "ollama version is 0.40.21",
+ "git_commit": "fa34264eb141666f120aceeaeaa25a13329cc64c"
+}

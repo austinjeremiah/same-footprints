@@ -1,0 +1,28 @@
+{
+ "template": {
+  "link_rate": 0.03125,
+  "n": 32
+ },
+ "independent": {
+  "link_rate": 0.033846153846153845,
+  "n": 1950
+ },
+ "same_operator": {
+  "link_rate": 0.24324324324324326,
+  "n": 37
+ },
+ "contingency": [
+  [
+   1,
+   31
+  ],
+  [
+   66,
+   1884
+  ]
+ ],
+ "ratio": 0.9232954545454546,
+ "odds_ratio": 0.9208211143695014,
+ "fisher_p": 0.6702080038886222,
+ "H5_supported": false
+}

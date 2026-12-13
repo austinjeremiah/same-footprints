@@ -1,0 +1,9 @@
+test,level,method,false_links,power,n_ind,n_same
+A_unseen_operators,all,calibrated,0.033846153846153845,0.15789473684210525,1950,19
+A_unseen_operators,all,naive,0.4107692307692308,1.0,1950,19
+A_unseen_operators,E,calibrated,0.01937984496124031,0.16666666666666666,516,6
+A_unseen_operators,E,naive,0.3488372093023256,1.0,516,6
+B_unseen_family,all,calibrated,0.0025547445255474453,0.022222222222222223,10960,45
+B_unseen_family,all,naive,0.35392335766423355,1.0,10960,45
+B_unseen_family,E,calibrated,0.0017196904557179708,0.0,2326,9
+B_unseen_family,E,naive,0.37403267411865865,1.0,2326,9
